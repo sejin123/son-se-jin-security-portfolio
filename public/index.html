@@ -7,17 +7,24 @@
 <title>손세진 | 보안 엔지니어 포트폴리오</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="passkeys.css">
+<script type="module" src="/passkeys.js"></script>
 </head>
 <body id="top">
 <header class="wrap mast">
 <a class="brand" href="#top">SON SE JIN</a>
-<nav aria-label="페이지 메뉴"><a href="#practice">기술 실습</a><a href="#strengths">내 장점</a><a href="#activities">활동·근무 경험</a><a href="#profile">지원 동기·학력</a><a href="#values">직무 가치관</a></nav>
+<nav aria-label="페이지 메뉴">
+  <a href="#practice">기술 실습</a><a href="#strengths">내 장점</a><a href="#activities">활동·근무 경험</a><a href="#profile">지원 동기·학력</a><a href="#values">직무 가치관</a>
+  <a class="note-link" href="#notebook">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2"/></svg>개인 실습 노트
+  </a>
+</nav>
 </header>
 <main class="wrap">
 <section class="hero" aria-labelledby="name">
 <img class="profile-photo" src="profile-photo.jpg" alt="손세진 프로필 사진" width="1364" height="2114">
 <div>
-<p class="eyebrow">SECURITY ENGINEER PORTFOLIO</p>
+<p class="eyebrow"><span class="public-label">공개 소개</span>SECURITY ENGINEER PORTFOLIO</p>
 <h1 id="name">손세진 <span>SON SE JIN</span></h1>
 <p class="intro">로그와 설정에서 원인을 찾고,<br>해결 방법을 검증합니다.</p>
 </div>
@@ -26,6 +33,81 @@
 <p class="role">보안 엔지니어</p>
 <p>정보보호를 전공하고 Linux 서버 구축, 네트워크 분석, Snort 기반 침입 탐지와 접근통제를 실습했습니다. 어려운 문제도 꾸준히 학습하고 실습하며 해결 방법을 찾아갑니다.</p>
 </div>
+</section>
+<section id="notebook" aria-labelledby="notebook-title">
+  <div class="note-header">
+    <svg class="note-art" aria-hidden="true" viewBox="0 0 64 64" width="64" height="64">
+      <rect x="11" y="6" width="39" height="51" rx="5"/>
+      <path d="M18 6v51M7 17h8M7 29h8M7 41h8M25 17h17M25 24h11"/>
+      <rect class="note-lock" x="32" y="38" width="25" height="20" rx="4"/>
+      <path id="shackle" d="M38 38v-4a6.5 6.5 0 0 1 13 0v4"/>
+      <path d="M44.5 46v4"/>
+    </svg>
+    <div class="note-intro">
+      <div class="note-title">
+        <h2 id="notebook-title" tabindex="-1">개인 실습 노트</h2>
+        <span id="access-state">비공개</span>
+      </div>
+      <div class="note-detail">
+        <p id="note-description">로그인하면 가상의 실습 기록을 볼 수 있습니다.</p>
+        <a href="/report">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></svg>인증 검증 기록
+        </a>
+      </div>
+    </div>
+    <div id="public-actions">
+      <div class="note-actions">
+        <button type="button" id="login" class="primary" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19"><path d="M14.2 12.7a5.5 5.5 0 1 0-3-3L3 18v3h4v-3h3v-2z"/><circle cx="17" cy="7" r=".6"/></svg>
+          패스키 로그인
+        </button>
+        <button type="button" id="register" aria-haspopup="dialog" disabled>패스키 등록</button>
+      </div>
+      <p>처음이라면 패스키를 먼저 등록하세요.</p>
+    </div>
+    <button id="logout" type="button" hidden>로그아웃</button>
+  </div>
+  <p id="auth-status" role="status" aria-atomic="true"></p>
+  <noscript>개인 실습 노트에 로그인하려면 자바스크립트를 켜 주세요.</noscript>
+  <div id="private-content" hidden>
+    <div id="private-items"></div>
+    <div class="key-heading">
+      <h3>패스키 관리</h3>
+      <button id="add-key" type="button" aria-haspopup="dialog">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>
+        패스키 추가
+      </button>
+    </div>
+    <ul id="key-list"></ul>
+    <p id="last-key" hidden>마지막 패스키는 삭제할 수 없습니다. 다른 패스키를 먼저 추가하세요.</p>
+  </div>
+  <dialog id="register-dialog" aria-labelledby="register-title" aria-describedby="register-info">
+    <h2 id="register-title">패스키 등록</h2>
+    <p id="register-info"></p>
+    <form id="register-form">
+      <label for="key-name">패스키 이름</label>
+      <select id="key-name" autofocus>
+        <option>실습 노트북</option>
+        <option>실습 휴대폰</option>
+        <option>실습 태블릿</option>
+        <option>실습 보안 키</option>
+      </select>
+      <p class="key-hint">목록에서 구분할 때 쓰는 가상의 이름입니다.</p>
+      <p id="register-error" role="status" aria-atomic="true"></p>
+      <div class="note-actions">
+        <button id="cancel-register" type="button">취소</button>
+        <button id="save-key" class="primary" type="submit">등록하기</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-info">
+    <h2 id="delete-title">패스키를 삭제할까요?</h2>
+    <p id="delete-info"></p>
+    <div class="note-actions">
+      <button id="cancel-delete" autofocus type="button">취소</button>
+      <button id="confirm-delete" type="button">삭제하기</button>
+    </div>
+  </dialog>
 </section>
 <section id="practice" aria-labelledby="practice-title">
 <div class="section-head"><h2 id="practice-title">기술 실습</h2><span>TECHNICAL PRACTICE</span></div>

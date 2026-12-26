@@ -1,0 +1,1153 @@
+{
+  "environment": {
+    "server": "localhost",
+    "storage": "SQLite :memory:",
+    "node": "v24.24.0",
+    "chromium": "159.0.8154.113"
+  },
+  "note": "가상 계정과 인증기만 사용했습니다. 식별자는 별칭입니다. 요청·응답은 허용한 필드만 기록하고 인증값과 자료 본문은 생략했습니다.",
+  "exchanges": [
+    {
+      "actor": "A",
+      "title": "로그인 전 자료 조회",
+      "request": {
+        "method": "GET",
+        "path": "/api/private"
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": "login_required",
+          "message": "패스키로 로그인해 주세요."
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "등록 취소 · 브라우저 중단 신호",
+      "request": {
+        "method": "POST",
+        "path": "/api/register/options",
+        "body": {
+          "additional": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "options": {
+            "challenge": "register-1"
+          }
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "등록 취소 후 자료 조회",
+      "request": {
+        "method": "GET",
+        "path": "/api/private"
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": "login_required",
+          "message": "패스키로 로그인해 주세요."
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "첫 등록 · 실습 노트북",
+      "request": {
+        "method": "POST",
+        "path": "/api/register/options",
+        "body": {
+          "additional": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "options": {
+            "challenge": "register-2"
+          }
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "첫 등록 · 실습 노트북",
+      "request": {
+        "method": "POST",
+        "path": "/api/register/verify",
+        "body": {
+          "response": "[WebAuthn 인증값 생략]",
+          "name": "실습 노트북"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "등록 직후 로그인 전",
+      "request": {
+        "method": "GET",
+        "path": "/api/private"
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": "login_required",
+          "message": "패스키로 로그인해 주세요."
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "A1 첫 로그인",
+      "request": {
+        "method": "POST",
+        "path": "/api/login/options",
+        "body": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "options": {
+            "challenge": "login-1"
+          }
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "A1 첫 로그인",
+      "request": {
+        "method": "POST",
+        "path": "/api/login/verify",
+        "body": {
+          "response": "[WebAuthn 인증값 생략]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "소진된 챌린지 값만 제출",
+      "request": {
+        "method": "POST",
+        "path": "/api/login/verify",
+        "body": {
+          "challenge": "login-1"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "error": "invalid_challenge",
+          "message": "인증 요청이 만료되었거나 이미 처리됐습니다. 다시 시도해 주세요."
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "로그인 후 자료 조회",
+      "request": {
+        "method": "GET",
+        "path": "/api/private"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "owner": "A",
+          "itemCount": 3,
+          "keyCount": 1,
+          "keys": [
+            {
+              "name": "실습 노트북",
+              "createdAt": "2026-12-26T16:11:35.385Z",
+              "current": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "로그아웃",
+      "request": {
+        "method": "POST",
+        "path": "/api/logout",
+        "body": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "로그아웃 후 자료 조회",
+      "request": {
+        "method": "GET",
+        "path": "/api/private"
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": "login_required",
+          "message": "패스키로 로그인해 주세요."
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "A1 새 챌린지로 로그인",
+      "request": {
+        "method": "POST",
+        "path": "/api/login/options",
+        "body": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "options": {
+            "challenge": "login-2"
+          }
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "A1 새 챌린지로 로그인",
+      "request": {
+        "method": "POST",
+        "path": "/api/login/verify",
+        "body": {
+          "response": "[WebAuthn 인증값 생략]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "actor": "B",
+      "title": "첫 등록 · 실습 태블릿",
+      "request": {
+        "method": "POST",
+        "path": "/api/register/options",
+        "body": {
+          "additional": false
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "options": {
+            "challenge": "register-3"
+          }
+        }
+      }
+    },
+    {
+      "actor": "B",
+      "title": "첫 등록 · 실습 태블릿",
+      "request": {
+        "method": "POST",
+        "path": "/api/register/verify",
+        "body": {
+          "response": "[WebAuthn 인증값 생략]",
+          "name": "실습 태블릿"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "actor": "B",
+      "title": "B1 로그인",
+      "request": {
+        "method": "POST",
+        "path": "/api/login/options",
+        "body": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "options": {
+            "challenge": "login-3"
+          }
+        }
+      }
+    },
+    {
+      "actor": "B",
+      "title": "B1 로그인",
+      "request": {
+        "method": "POST",
+        "path": "/api/login/verify",
+        "body": {
+          "response": "[WebAuthn 인증값 생략]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "actor": "B",
+      "title": "B 본인 자료 조회",
+      "request": {
+        "method": "GET",
+        "path": "/api/private"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "owner": "B",
+          "itemCount": 3,
+          "keyCount": 1,
+          "keys": [
+            {
+              "name": "실습 태블릿",
+              "createdAt": "2026-12-26T16:11:36.199Z",
+              "current": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "본인 자료 경로",
+      "request": {
+        "method": "GET",
+        "path": "/api/private/A"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "owner": "A",
+          "itemCount": 3,
+          "keyCount": 1,
+          "keys": [
+            {
+              "name": "실습 노트북",
+              "createdAt": "2026-12-26T16:11:35.385Z",
+              "current": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "다른 소유자의 자료 경로",
+      "request": {
+        "method": "GET",
+        "path": "/api/private/B"
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "error": "forbidden",
+          "message": "본인의 실습 노트만 열 수 있습니다."
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "다른 소유자 쿼리에도 본인 자료만 조회",
+      "request": {
+        "method": "GET",
+        "path": "/api/private?owner=B"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "owner": "A",
+          "itemCount": 3,
+          "keyCount": 1,
+          "keys": [
+            {
+              "name": "실습 노트북",
+              "createdAt": "2026-12-26T16:11:35.385Z",
+              "current": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "actor": "B",
+      "title": "본인 자료 경로",
+      "request": {
+        "method": "GET",
+        "path": "/api/private/B"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "owner": "B",
+          "itemCount": 3,
+          "keyCount": 1,
+          "keys": [
+            {
+              "name": "실습 태블릿",
+              "createdAt": "2026-12-26T16:11:36.199Z",
+              "current": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "actor": "B",
+      "title": "다른 소유자의 자료 경로",
+      "request": {
+        "method": "GET",
+        "path": "/api/private/A"
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "error": "forbidden",
+          "message": "본인의 실습 노트만 열 수 있습니다."
+        }
+      }
+    },
+    {
+      "actor": "B",
+      "title": "다른 소유자 쿼리에도 본인 자료만 조회",
+      "request": {
+        "method": "GET",
+        "path": "/api/private?owner=A"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "owner": "B",
+          "itemCount": 3,
+          "keyCount": 1,
+          "keys": [
+            {
+              "name": "실습 태블릿",
+              "createdAt": "2026-12-26T16:11:36.199Z",
+              "current": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "다른 소유자의 키 삭제 거절",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/keys/B1"
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "error": "key_not_found",
+          "message": "해당 패스키를 찾을 수 없습니다."
+        }
+      }
+    },
+    {
+      "actor": "B",
+      "title": "로그아웃",
+      "request": {
+        "method": "POST",
+        "path": "/api/logout",
+        "body": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "actor": "B",
+      "title": "로그아웃 후 자료 조회",
+      "request": {
+        "method": "GET",
+        "path": "/api/private"
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": "login_required",
+          "message": "패스키로 로그인해 주세요."
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "추가 등록 · 실습 휴대폰",
+      "request": {
+        "method": "POST",
+        "path": "/api/register/options",
+        "body": {
+          "additional": true
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "options": {
+            "challenge": "register-4"
+          }
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "추가 등록 · 실습 휴대폰",
+      "request": {
+        "method": "POST",
+        "path": "/api/register/verify",
+        "body": {
+          "response": "[WebAuthn 인증값 생략]",
+          "name": "실습 휴대폰"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "패스키 두 개 등록 후",
+      "request": {
+        "method": "GET",
+        "path": "/api/private"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "owner": "A",
+          "itemCount": 3,
+          "keyCount": 2,
+          "keys": [
+            {
+              "name": "실습 노트북",
+              "createdAt": "2026-12-26T16:11:35.385Z",
+              "current": true
+            },
+            {
+              "name": "실습 휴대폰",
+              "createdAt": "2026-12-26T16:11:36.502Z",
+              "current": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "로그아웃",
+      "request": {
+        "method": "POST",
+        "path": "/api/logout",
+        "body": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "로그아웃 후 자료 조회",
+      "request": {
+        "method": "GET",
+        "path": "/api/private"
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": "login_required",
+          "message": "패스키로 로그인해 주세요."
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "삭제 전 A2 로그인",
+      "request": {
+        "method": "POST",
+        "path": "/api/login/options",
+        "body": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "options": {
+            "challenge": "login-4"
+          }
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "삭제 전 A2 로그인",
+      "request": {
+        "method": "POST",
+        "path": "/api/login/verify",
+        "body": {
+          "response": "[WebAuthn 인증값 생략]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "A2 사용 중 소유자와 자료 확인",
+      "request": {
+        "method": "GET",
+        "path": "/api/private"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "owner": "A",
+          "itemCount": 3,
+          "keyCount": 2,
+          "keys": [
+            {
+              "name": "실습 노트북",
+              "createdAt": "2026-12-26T16:11:35.385Z",
+              "current": false
+            },
+            {
+              "name": "실습 휴대폰",
+              "createdAt": "2026-12-26T16:11:36.502Z",
+              "current": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "로그아웃",
+      "request": {
+        "method": "POST",
+        "path": "/api/logout",
+        "body": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "로그아웃 후 자료 조회",
+      "request": {
+        "method": "GET",
+        "path": "/api/private"
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": "login_required",
+          "message": "패스키로 로그인해 주세요."
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "남길 키 A1 로그인",
+      "request": {
+        "method": "POST",
+        "path": "/api/login/options",
+        "body": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "options": {
+            "challenge": "login-5"
+          }
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "남길 키 A1 로그인",
+      "request": {
+        "method": "POST",
+        "path": "/api/login/verify",
+        "body": {
+          "response": "[WebAuthn 인증값 생략]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "A2 삭제",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/keys/A2"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "삭제 직후 A1만 남음",
+      "request": {
+        "method": "GET",
+        "path": "/api/private"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "owner": "A",
+          "itemCount": 3,
+          "keyCount": 1,
+          "keys": [
+            {
+              "name": "실습 노트북",
+              "createdAt": "2026-12-26T16:11:35.385Z",
+              "current": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "마지막 패스키 삭제 거절",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/keys/A1"
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "error": "last_key",
+          "message": "로그인에 사용할 패스키를 하나 이상 남겨 주세요."
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "로그아웃",
+      "request": {
+        "method": "POST",
+        "path": "/api/logout",
+        "body": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "로그아웃 후 자료 조회",
+      "request": {
+        "method": "GET",
+        "path": "/api/private"
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": "login_required",
+          "message": "패스키로 로그인해 주세요."
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "삭제된 A2 로그인",
+      "request": {
+        "method": "POST",
+        "path": "/api/login/options",
+        "body": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "options": {
+            "challenge": "login-6"
+          }
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "삭제된 A2 로그인",
+      "request": {
+        "method": "POST",
+        "path": "/api/login/verify",
+        "body": {
+          "response": "[WebAuthn 인증값 생략]"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": "invalid_credential",
+          "message": "이 패스키로 로그인할 수 없습니다."
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "삭제된 A2로 로그인 시도 후 자료 조회",
+      "request": {
+        "method": "GET",
+        "path": "/api/private"
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": "login_required",
+          "message": "패스키로 로그인해 주세요."
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "삭제 후 A1 로그인",
+      "request": {
+        "method": "POST",
+        "path": "/api/login/options",
+        "body": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "options": {
+            "challenge": "login-7"
+          }
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "삭제 후 A1 로그인",
+      "request": {
+        "method": "POST",
+        "path": "/api/login/verify",
+        "body": {
+          "response": "[WebAuthn 인증값 생략]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "남은 A1으로 본인 자료 조회",
+      "request": {
+        "method": "GET",
+        "path": "/api/private"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "owner": "A",
+          "itemCount": 3,
+          "keyCount": 1,
+          "keys": [
+            {
+              "name": "실습 노트북",
+              "createdAt": "2026-12-26T16:11:35.385Z",
+              "current": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "로그아웃",
+      "request": {
+        "method": "POST",
+        "path": "/api/logout",
+        "body": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "로그아웃 후 자료 조회",
+      "request": {
+        "method": "GET",
+        "path": "/api/private"
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": "login_required",
+          "message": "패스키로 로그인해 주세요."
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "로그인 취소 · 브라우저 중단 신호",
+      "request": {
+        "method": "POST",
+        "path": "/api/login/options",
+        "body": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "options": {
+            "challenge": "login-8"
+          }
+        }
+      }
+    },
+    {
+      "actor": "A",
+      "title": "로그인 취소 후 자료 조회",
+      "request": {
+        "method": "GET",
+        "path": "/api/private"
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": "login_required",
+          "message": "패스키로 로그인해 주세요."
+        }
+      }
+    }
+  ],
+  "singleUse": {
+    "test": "consumeChallenge",
+    "fixture": "독립된 로그인 챌린지 1건",
+    "before": 1,
+    "first": "해당 챌린지 반환",
+    "afterFirst": 0,
+    "sameIdentifierAgain": null,
+    "afterSecond": 0,
+    "http": {
+      "issued": "login-1",
+      "afterLogin": "challenge 필드만 제출, 서명 미포함",
+      "refused": "400 invalid_challenge",
+      "fresh": "login-2",
+      "newLogin": 200
+    }
+  },
+  "cancel": {
+    "register": {
+      "method": "AbortController",
+      "before": {
+        "owners": 0,
+        "keys": 0,
+        "items": 0,
+        "sessions": 0
+      },
+      "after": {
+        "owners": 0,
+        "keys": 0,
+        "items": 0,
+        "sessions": 0
+      },
+      "privateHidden": true,
+      "canRetry": true
+    },
+    "login": {
+      "method": "AbortController",
+      "before": {
+        "owners": 2,
+        "keys": 2,
+        "items": 6,
+        "sessions": 0
+      },
+      "after": {
+        "owners": 2,
+        "keys": 2,
+        "items": 6,
+        "sessions": 0
+      },
+      "privateHidden": true,
+      "canRetry": true
+    }
+  },
+  "registrationFields": {
+    "request": [
+      "response",
+      "name"
+    ],
+    "credential": [
+      "id",
+      "rawId",
+      "response",
+      "type",
+      "clientExtensionResults",
+      "authenticatorAttachment"
+    ],
+    "response": [
+      "attestationObject",
+      "clientDataJSON",
+      "transports",
+      "publicKeyAlgorithm",
+      "publicKey",
+      "authenticatorData"
+    ]
+  },
+  "authenticationFields": {
+    "request": [
+      "response"
+    ],
+    "credential": [
+      "id",
+      "rawId",
+      "response",
+      "type",
+      "clientExtensionResults",
+      "authenticatorAttachment"
+    ],
+    "response": [
+      "authenticatorData",
+      "clientDataJSON",
+      "signature",
+      "userHandle"
+    ]
+  },
+  "isolation": {
+    "before": [
+      {
+        "owner": "A",
+        "items": 3,
+        "keys": 1
+      },
+      {
+        "owner": "B",
+        "items": 3,
+        "keys": 1
+      }
+    ],
+    "after": [
+      {
+        "owner": "A",
+        "items": 3,
+        "keys": 1
+      },
+      {
+        "owner": "B",
+        "items": 3,
+        "keys": 1
+      }
+    ],
+    "sharedItemIds": 0,
+    "sharedItemBodies": 0
+  },
+  "credentials": {
+    "columns": [
+      "id",
+      "owner",
+      "name",
+      "public_key",
+      "counter",
+      "created_at"
+    ],
+    "distinctPublicKeys": 3,
+    "encoding": "base64url / CBOR COSE_Key",
+    "algorithms": [
+      "OKP · EdDSA · Ed25519"
+    ],
+    "privateParameterPresent": false,
+    "signatureCounters": [
+      1,
+      2,
+      3
+    ],
+    "examplePublicKey": "pAEBAycgBiFYIFXli2h4mojr8Bo12NOQS51STXYscgEQcSSxk_okPT0D"
+  },
+  "challengeCounts": {
+    "register": 4,
+    "login": 8,
+    "distinct": 12
+  },
+  "afterDeletion": [
+    {
+      "owner": "A",
+      "items": 3,
+      "keys": 1
+    },
+    {
+      "owner": "B",
+      "items": 3,
+      "keys": 1
+    }
+  ],
+  "ui": {
+    "widths": [
+      1280,
+      360
+    ],
+    "horizontalOverflow": false,
+    "pageErrors": 0
+  },
+  "completedAt": "2026-12-26T16:11:37.678Z"
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+.env*
+.wrangler/
+.sites-runtime/
+playwright-report/
+test-results/
+*.sqlite*
+.DS_Store
